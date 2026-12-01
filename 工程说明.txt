@@ -1,0 +1,28 @@
+医院诊疗系统（QtSQL + View/Model）——实验3 工程说明
+
+一、环境
+Qt 6.11.2（MinGW 64 位）+ CMake + Ninja，SQLite 使用 Qt 自带 QSQLITE 驱动。
+
+二、编译运行
+1. 用 Qt Creator 打开 HospitalSystem/CMakeLists.txt，选择 Desktop Qt 6.x MinGW 64-bit 套件，直接构建运行。
+2. 或命令行：
+   cmake -S HospitalSystem -B HospitalSystem/build -G Ninja -DCMAKE_PREFIX_PATH=D:/Qt/6.11.2/mingw_64
+   cmake --build HospitalSystem/build
+   windeployqt HospitalSystem/build/HospitalSystem.exe
+3. 首次运行会在程序目录自动创建 hospital.db，并写入 1 个登录账号（admin / 123456）和 5 条患者测试数据。
+
+三、功能
+- 登录检测（校验 User 表，错误凭据给出提示）
+- 患者信息列表（QSqlTableModel + QTableView）、按姓名/身份证查询
+- 患者新增、修改、删除（必填校验、身份证/手机号格式校验、删除确认、提交失败回滚）
+- 自定义代理编辑性别、身高、体重；QStackedWidget 切换页面；代码创建工具栏
+- 状态栏显示开发者姓名与学号：林秀堂 2024414300216
+
+四、目录
+main.cpp              程序入口、数据库连接与失败提示
+dbmanager.h/.cpp      SQLite 连接、建表、初始数据（单例）
+loginwindow.h/.cpp    登录界面与凭据校验
+mainwindow.h/.cpp     主窗口、QStackedWidget、工具栏、状态栏
+patientpage.h/.cpp    患者页、自定义 PatientModel、查询与增删改
+patientdialog.h/.cpp  患者添加/修改对话框与字段校验
+delegates.h/.cpp      性别下拉代理、数值代理
